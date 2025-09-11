@@ -12,14 +12,14 @@ export const SuitVisualizer: React.FC<SuitVisualizerProps> = ({ customization })
   const getButtonColor = () => buttonColors.find(c => c.value === customization.buttons.color)?.hex || '#F5E6D3';
 
   return (
-    <div className="h-full bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4 sm:p-8">
+    <div className="h-full bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-8">
       <div className="relative">
         {/* Suit Jacket */}
         <svg
           width="250"
           height="350"
           viewBox="0 0 300 400"
-          className="drop-shadow-2xl w-full max-w-xs sm:max-w-sm lg:max-w-md"
+          className="drop-shadow-2xl w-full max-w-sm"
         >
           {/* Jacket Body */}
           <path
@@ -129,9 +129,9 @@ export const SuitVisualizer: React.FC<SuitVisualizerProps> = ({ customization })
       </div>
       
       {/* Style Information */}
-      <div className="absolute bottom-4 left-4 sm:bottom-8 sm:left-8 bg-white/90 backdrop-blur-sm p-3 sm:p-4 rounded-lg shadow-lg max-w-xs">
+      <div className="absolute bottom-8 left-8 bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-lg max-w-xs">
         <h3 className="font-semibold text-gray-800 mb-2">Current Style</h3>
-        <div className="text-xs sm:text-sm text-gray-600 space-y-1">
+        <div className="text-sm text-gray-600 space-y-1">
           <p><span className="font-medium">Fit:</span> {customization.fit}</p>
           <p><span className="font-medium">Lapel:</span> {customization.lapel.type}</p>
           <p><span className="font-medium">Vents:</span> {customization.vents}</p>

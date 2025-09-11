@@ -19,7 +19,6 @@ interface CustomizationPanelProps {
   onCustomizationChange: (updates: Partial<SuitCustomization>) => void;
   onAddToCart: () => void;
   isAddingToCart: boolean;
-  onMobileClose?: () => void;
 }
 
 export const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
@@ -27,7 +26,6 @@ export const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
   onCustomizationChange,
   onAddToCart,
   isAddingToCart,
-  onMobileClose,
 }) => {
   const basePrice = 1299;
   const calculatePrice = () => {
@@ -40,30 +38,22 @@ export const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
   };
 
   return (
-    <div className="h-full bg-white overflow-y-auto max-h-[50vh] lg:max-h-none">
-      <div className="p-4 sm:p-6 space-y-6 sm:space-y-8">
+    <div className="h-full bg-white overflow-y-auto">
+      <div className="p-6 space-y-8">
         {/* Header */}
-        <div className="text-center relative">
-          {onMobileClose && (
-            <button
-              onClick={onMobileClose}
-              className="absolute right-0 top-0 lg:hidden text-gray-400 hover:text-gray-600"
-            >
-              ✕
-            </button>
-          )}
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Customize Your Suit</h2>
-          <p className="text-sm sm:text-base text-gray-600">Create your perfect bespoke suit with our interactive designer</p>
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Customize Your Suit</h2>
+          <p className="text-base text-gray-600">Create your perfect bespoke suit with our interactive designer</p>
         </div>
 
         {/* Fabric Section */}
-        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
+        <div className="bg-gray-50 p-6 rounded-lg">
           <div className="flex items-center mb-4">
             <Palette className="w-5 h-5 text-blue-600 mr-2" />
-            <h3 className="text-base sm:text-lg font-semibold text-gray-900">Colors & Materials</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Colors & Materials</h3>
           </div>
           
-          <div className="space-y-4 sm:space-y-6">
+          <div className="space-y-6">
             <ColorPicker
               label="Fabric Color"
               colors={fabricColors}
@@ -100,13 +90,13 @@ export const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
         </div>
 
         {/* Style Section */}
-        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
+        <div className="bg-gray-50 p-6 rounded-lg">
           <div className="flex items-center mb-4">
             <Scissors className="w-5 h-5 text-blue-600 mr-2" />
-            <h3 className="text-base sm:text-lg font-semibold text-gray-900">Style Details</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Style Details</h3>
           </div>
           
-          <div className="space-y-4 sm:space-y-6">
+          <div className="space-y-6">
             <StyleSelector
               label="Fit"
               options={fitOptions}
@@ -141,11 +131,11 @@ export const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
 
             <div className="space-y-2">
               <label className="block text-sm font-semibold text-gray-700">Button Count</label>
-              <div className="flex space-x-2 sm:space-x-4">
+              <div className="flex space-x-4">
                 {[2, 3].map((count) => (
                   <button
                     key={count}
-                    className={`px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                       customization.buttons.count === count
                         ? 'bg-blue-600 text-white'
                         : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -165,13 +155,13 @@ export const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
         </div>
 
         {/* Measurements Section */}
-        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
+        <div className="bg-gray-50 p-6 rounded-lg">
           <div className="flex items-center mb-4">
             <Ruler className="w-5 h-5 text-blue-600 mr-2" />
-            <h3 className="text-base sm:text-lg font-semibold text-gray-900">Measurements</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Measurements</h3>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {Object.entries(customization.measurements).map(([key, value]) => (
               <div key={key}>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -197,10 +187,10 @@ export const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
         </div>
 
         {/* Accessories Section */}
-        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
+        <div className="bg-gray-50 p-6 rounded-lg">
           <div className="flex items-center mb-4">
             <Gift className="w-5 h-5 text-blue-600 mr-2" />
-            <h3 className="text-base sm:text-lg font-semibold text-gray-900">Accessories</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Accessories</h3>
           </div>
           
           <div className="space-y-2">
@@ -248,11 +238,11 @@ export const CustomizationPanel: React.FC<CustomizationPanelProps> = ({
         </div>
 
         {/* Price and Add to Cart */}
-        <div className="bg-blue-50 p-4 sm:p-6 rounded-lg border border-blue-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 space-y-2 sm:space-y-0">
+        <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-4 space-y-2 lg:space-y-0">
             <div>
               <p className="text-sm text-gray-600">Total Price</p>
-              <p className="text-2xl sm:text-3xl font-bold text-blue-600">${calculatePrice().toLocaleString()}</p>
+              <p className="text-3xl font-bold text-blue-600">${calculatePrice().toLocaleString()}</p>
             </div>
             <div className="text-right text-sm text-gray-600">
               <p>Base Suit: ${basePrice.toLocaleString()}</p>

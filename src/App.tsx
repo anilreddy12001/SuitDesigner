@@ -43,7 +43,6 @@ const initialCustomization: SuitCustomization = {
 function App() {
   const [customization, setCustomization] = useState<SuitCustomization>(initialCustomization);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleCustomizationChange = (updates: Partial<SuitCustomization>) => {
     setCustomization((prev) => ({
@@ -74,45 +73,34 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
-      <div className="flex-1 flex flex-col max-w-full">
-        {/* Header */}
-        <header className="bg-white shadow-sm border-b flex-shrink-0">
-          <div className="px-4 sm:px-6 py-3 sm:py-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Bespoke Suit Designer</h1>
-                <p className="text-sm sm:text-base text-gray-600 hidden sm:block">Design your perfect custom suit with real-time visualization</p>
-              </div>
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium"
-              >
-                Customize
-              </button>
+    <div className="h-screen bg-gray-100 flex flex-col overflow-hidden">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b flex-shrink-0">
+        <div className="px-4 sm:px-6 py-3 sm:py-4">
+          <div className="flex items-center justify-center">
+            <div className="text-center">
+              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Bespoke Suit Designer</h1>
+              <p className="text-sm sm:text-base text-gray-600">Design your perfect custom suit with real-time visualization</p>
             </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Main Content */}
-        <div className="flex-1 flex flex-col lg:flex-row min-h-0">
-          {/* Suit Visualizer - Left Side */}
-          <div className="flex-1 bg-white shadow-sm order-2 lg:order-1 min-h-[50vh] lg:min-h-0">
-            <SuitVisualizer customization={customization} />
-          </div>
+      {/* Main Content - Horizontal Split */}
+      <div className="flex-1 flex min-h-0">
+        {/* Left Side - Suit Visualizer */}
+        <div className="flex-1 bg-white shadow-sm border-r">
+          <SuitVisualizer customization={customization} />
+        </div>
 
-          {/* Customization Panel - Right Side */}
-          <div className={`w-full lg:w-96 border-t lg:border-t-0 lg:border-l shadow-sm order-1 lg:order-2 flex-shrink-0 ${
-            isMobileMenuOpen ? 'block' : 'hidden lg:block'
-          }`}>
-            <CustomizationPanel
-              customization={customization}
-              onCustomizationChange={handleCustomizationChange}
-              onAddToCart={handleAddToCart}
-              isAddingToCart={isAddingToCart}
-              onMobileClose={() => setIsMobileMenuOpen(false)}
-            />
-          </div>
+        {/* Right Side - Customization Panel */}
+        <div className="w-80 lg:w-96 bg-white shadow-sm flex-shrink-0">
+          <CustomizationPanel
+            customization={customization}
+            onCustomizationChange={handleCustomizationChange}
+            onAddToCart={handleAddToCart}
+            isAddingToCart={isAddingToCart}
+          />
         </div>
       </div>
     </div>
